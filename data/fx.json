@@ -1,0 +1,4 @@
+{
+  "note": "Fixed, illustrative rates for this demo. Not market data.",
+  "usd_per_unit": {"USD": 1.0, "AED": 0.2723, "EUR": 1.1, "GBP": 1.3}
+}

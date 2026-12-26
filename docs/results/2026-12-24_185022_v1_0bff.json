@@ -1,0 +1,213 @@
+{
+  "version": "v1",
+  "model": "zai-org/GLM-5.4",
+  "at": "2026-12-24 18:50:22",
+  "passed": false,
+  "scores": {
+    "outcome": 1.0,
+    "deals": 1.0,
+    "average": 1.0,
+    "first_draft": 0.7857142857142857
+  },
+  "cases": [
+    {
+      "case": "no-market",
+      "scores": {
+        "outcome": true
+      },
+      "status": "needs_clarification",
+      "first_draft_problems": []
+    },
+    {
+      "case": "too-few-deals",
+      "scores": {
+        "outcome": true,
+        "deals": true
+      },
+      "status": "insufficient_evidence",
+      "first_draft_problems": []
+    },
+    {
+      "case": "mixed",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": [
+        {
+          "code": "number_mismatch",
+          "where": "Two of the 5 deals [CALC-COUNT] involve buildings next to the main station [PC-01] [PC-...",
+          "reason": "2 does not match any figure in CALC-COUNT, PC-01, PC-06, PC-01, PC-06."
+        }
+      ]
+    },
+    {
+      "case": "duplicate",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "retail",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "asking-2",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "asking-1",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "stale-2",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": [
+        {
+          "code": "number_mismatch",
+          "where": "The figures cover 4 deals over a 12-month window, with data as of 15 December 2026 [SCO...",
+          "reason": "4 does not match any figure in SCOPE."
+        }
+      ]
+    },
+    {
+      "case": "stale-1",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "gbp-sqft",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "eur-sqm",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "aed-sqm-2",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "aed-sqm-1",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "clean-3",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "clean-2",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "clean-1",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": [
+        {
+          "code": "number_mismatch",
+          "where": "The buildings are not identical: 2 have new lobbies and lifts [CB-01] [CB-04], 1 has mo...",
+          "reason": "2 does not match any figure in CB-01, CB-04, CB-02, CB-03."
+        },
+        {
+          "code": "number_mismatch",
+          "where": "The buildings are not identical: 2 have new lobbies and lifts [CB-01] [CB-04], 1 has mo...",
+          "reason": "1 does not match any figure in CB-01, CB-04, CB-02, CB-03."
+        },
+        {
+          "code": "number_mismatch",
+          "where": "The buildings are not identical: 2 have new lobbies and lifts [CB-01] [CB-04], 1 has mo...",
+          "reason": "1 does not match any figure in CB-01, CB-04, CB-02, CB-03."
+        }
+      ]
+    }
+  ]
+}

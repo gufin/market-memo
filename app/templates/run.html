@@ -1,0 +1,86 @@
+{% extends "base.html" %}
+{% block title %}{{ s.market or "Memo" }}{% endblock %}
+{% block body %}
+<div class="card">
+  <h1>{{ s.market or "New memo" }} <span class="status {{ status }}">{{ status.replace("_", " ") }}</span></h1>
+  <div class="soft">{{ brief }}</div>
+  {% if s.facts %}
+  <div class="snapshot">
+    <a href="#CALC-AVG">USD {{ "%.2f"|format(s.facts["CALC-AVG"]["values"][0].value) }} per sq ft</a>
+    <span>Average of {{ s.facts["CALC-COUNT"]["values"][0].value }} sales</span>
+    <span>{{ s.facts.SCOPE["values"][0].value }} months to {{ s.facts.SCOPE.date }}</span>
+  </div>
+  {% endif %}
+  {% if s.comment %}<p class="feedback"><b>Last review request</b> · {{ s.comment }}</p>{% endif %}
+  {% if s.message and not busy %}<p>{{ s.message }}</p>{% endif %}
+  {% if error %}<div class="problem">{{ error }}</div>{% endif %}
+  <div class="soft"><a href="{{ trace_url }}" target="_blank">Open the trace in Langfuse</a></div>
+</div>
+<div class="grid">
+  <div>
+    {% if s.memo %}
+    <div class="card">{{ memo | safe }}</div>
+    {% endif %}
+    {% if status == "waiting_for_approval" %}
+    <div class="card">
+      <h2>Your decision</h2>
+      <p class="soft">Approval saves this draft to the local outbox. No email is sent.</p>
+      <form method="post" action="/runs/{{ id }}/decision">
+        <input type="hidden" name="seen" value="{{ memo_hash }}">
+        <p><textarea name="comment" aria-label="Comment" placeholder="Comment (required to reject)"></textarea></p>
+        <button name="action" value="approve">Approve</button>
+        <button name="action" value="reject" class="reject">Reject with comment</button>
+      </form>
+    </div>
+    {% endif %}
+    {% if s.facts %}
+    <div class="card">
+      <h2>Figures, calculated in code</h2>
+      <div class="scroll"><table>
+      <tr><th>ID</th><th>What</th><th>Value</th><th>How</th></tr>
+      {% for id, f in s.facts.items() %}
+      <tr {% if id not in sources %}id="{{ id }}"{% endif %}><td class="nowrap">{% if id in sources %}<a href="#{{ id }}">{{ id }}</a>{% else %}{{ id }}{% endif %}</td><td>{{ f.label }}</td>
+        <td class="nowrap">{% for v in f["values"][:1] %}{{ v.currency or "" }} {{ "%.2f"|format(v.value) if v.currency else v.value }}{% endfor %}</td>
+        <td class="soft">
+          {% if id == "CALC-AVG" %}
+          ({% for d in s.deals %}<a href="#{{ d.source_id }}">{{ "%.2f"|format(s.facts[d.source_id]["values"][0].value) }}</a>{% if not loop.last %} + {% endif %}{% endfor %}) ÷ {{ s.deals|length }}
+          {% elif id == "SCOPE" %}Months ending {{ f.date }}
+          {% elif id in conversions %}<a href="#{{ id }}">See conversion</a>
+          {% else %}{{ f.formula or "as printed in the source" }}{% endif %}
+        </td></tr>
+      {% endfor %}
+      </table></div>
+    </div>
+    {% endif %}
+  </div>
+  <div>
+    <div class="card">
+      <h2>What happened</h2>
+      <ol class="log">
+      {% for e in s.log or [] %}
+        <li {% if not e.ok %}class="bad"{% endif %}><b>{{ e.step }}</b> <span class="soft">{{ e.at }}</span><br>{{ e.text }}
+        {% for p in e.problems %}<div class="problem">{{ p.reason }}{% if p.where != "memo" and p.where not in sources %}<br><span class="soft">{{ p.where }}</span>{% endif %}</div>{% endfor %}</li>
+      {% endfor %}
+      {% if busy %}<li><b>Working...</b></li>{% endif %}
+      </ol>
+    </div>
+    {% if sources and s.deals is defined %}
+    <div class="card">
+      <h2>Sources</h2>
+      {% for id, src in sources.items() %}
+      <div class="source {% if id not in used %}off{% endif %}" id="{{ id }}"><b>{{ id }}</b> {{ src.title }}{% if id not in used %} (not used){% endif %}<br><span class="soft">{{ src.publisher }}</span><br>{{ src.text }}
+        {% set c = conversions.get(id) %}
+        {% if c %}
+        <div class="conversion">
+          {{ "{:,}".format(c.amount).removesuffix(".0") }} × {{ c.fx_rate }}{% if c.unit == "sq m" %} ÷ {{ c.sqft_per_unit|default(sqft_per_sqm) }}{% endif %}
+          = <b>USD {{ "%.2f"|format(c.usd_per_sqft) }} per sq ft</b><br>
+          <span class="soft">Fixed demo rate in USD per {{ c.currency }}{% if c.unit == "sq m" %} · {{ c.sqft_per_unit|default(sqft_per_sqm) }} sq ft per sq m{% endif %}</span>
+        </div>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

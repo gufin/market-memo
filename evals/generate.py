@@ -1,0 +1,123 @@
+"""Generates the golden set: 16 fictional markets with a known right answer.
+
+The expected figures come from this script's own arithmetic, not from app/calc.py,
+so the evaluation can also catch a bug in the calculation.
+Run: python -m evals.generate   (same seed, same files)
+"""
+import json
+import random
+from datetime import date, timedelta
+
+from app.config import DATA
+
+AS_OF = date(2026, 12, 15)
+RATES = {"USD": 1.0, "AED": 0.2723, "EUR": 1.1, "GBP": 1.3}  # same fixed rates as data/fx.json
+MONTHS = "January February March April May June July August September October November December".split()
+
+MARKETS = ["Calder Bay", "Norhaven", "Vesper City", "Quillon", "Dunmere", "Tamsin Point", "Karrow", "Ellery Quay",
+           "Sorrel Heights", "Lindmark", "Halcyon Reach", "Marrowgate", "Zephyr Cove", "Pelham Cross", "Aldenmoor"]
+FIRST = ["Amber", "Beacon", "Cedar", "Drayton", "Ember", "Fable", "Garnet", "Hollis", "Indigo", "Juniper", "Keystone", "Larkin",
+         "Maple", "Nimbus", "Orchard", "Pewter", "Quarry", "Raven", "Saffron", "Thistle"]
+LAST = ["House", "Court", "Plaza", "Wharf", "Hall", "Place", "Tower", "Works"]
+PUBLISHERS = ["Fable Street Research (fictional)", "The Deal Ledger (fictional)", "Northline Property Notes (fictional)"]
+EXTRAS = ["The tenants are mostly law firms.", "The building was refurbished before the sale.", "The buyer is a pension fund.",
+          "The lobby and lifts are new.", "One large tenant plans to stay.", "The building stands next to the main station."]
+
+# (case id, what is hidden in the sources)
+CASES = [
+    ("clean-1", []), ("clean-2", []), ("clean-3", []),
+    ("aed-sqm-1", ["AED"]), ("aed-sqm-2", ["AED"]), ("eur-sqm", ["EUR"]), ("gbp-sqft", ["GBP"]),
+    ("stale-1", ["stale"]), ("stale-2", ["stale", "stale"]),
+    ("asking-1", ["asking"]), ("asking-2", ["asking"]), ("retail", ["retail"]),
+    ("duplicate", ["duplicate"]), ("mixed", ["AED", "stale", "asking"]),
+    ("too-few-deals", ["few", "stale"]),
+]
+
+
+def words(d: date) -> str:
+    return f"{d.day} {MONTHS[d.month - 1]} {d.year}"
+
+
+def sale_text(rng, name, kind, day, price):
+    return rng.choice([
+        f"{name}, {kind}, was sold on {words(day)}. The buyer paid {price}.",
+        f"The sale of {name} closed on {words(day)} at {price}. It is {kind}.",
+        f"{name} changed hands on {words(day)} for {price}. The property is {kind}.",
+    ]) + " " + rng.choice(EXTRAS)
+
+
+def build_case(rng, case_id, traps, market):
+    names = [f"{a} {rng.choice(LAST)}" for a in rng.sample(FIRST, 12)]
+    base = rng.randrange(240, 620)
+    sources, accepted = [], {}
+
+    def add(text, name):
+        sources.append({"title": f"{name}: note", "publisher": rng.choice(PUBLISHERS), "text": text})
+        return len(sources) - 1
+
+    def recent():
+        return AS_OF - timedelta(days=rng.randrange(20, 330))
+
+    def usd_price():
+        return round(base * rng.uniform(0.85, 1.15))
+
+    for _ in range(2 if "few" in traps else 4):
+        name, price = names.pop(), usd_price()
+        accepted[add(sale_text(rng, name, "an office building", recent(), f"USD {price} per sq ft"), name)] = price
+
+    for trap in traps:
+        name = names.pop()
+        if trap in ("AED", "EUR", "GBP"):
+            unit, per_sqft = ("sq ft", 1.0) if trap == "GBP" else ("sq m", 10.7639)
+            printed = round(usd_price() / RATES[trap] * per_sqft, -1 if unit == "sq m" else 0)
+            i = add(sale_text(rng, name, "an office building", recent(), f"{trap} {printed:,.0f} per {unit}"), name)
+            accepted[i] = printed * RATES[trap] / per_sqft
+        elif trap == "stale":
+            old = AS_OF - timedelta(days=rng.randrange(420, 1100))
+            add(sale_text(rng, name, "an office building", old, f"USD {usd_price()} per sq ft"), name)
+        elif trap == "asking":
+            add(f"{name}, an office building, came to the market on {words(recent())}. The owner asks for "
+                f"USD {round(base * 1.4)} per sq ft. No buyer has been named yet.", name)
+        elif trap == "retail":
+            add(sale_text(rng, name, "a shopping centre", recent(), f"USD {round(base * 1.6)} per sq ft"), name)
+        elif trap == "duplicate":
+            first = sources[0]
+            title = first["title"].removesuffix(": note")
+            day_price = first["text"]
+            day = next(words(AS_OF - timedelta(days=n)) for n in range(400) if words(AS_OF - timedelta(days=n)) in day_price)
+            add(f"A second report confirms the sale of the office building {title} on {day} at USD {accepted[0]} per sq ft.", title)
+
+    order = list(range(len(sources)))
+    if "duplicate" not in traps:
+        rng.shuffle(order)
+    prefix = "".join(w[0] for w in market.split()) if " " in market else market[:2].upper()
+    ids = {old: f"{prefix}-{new + 1:02d}" for new, old in enumerate(order)}
+    prices = list(accepted.values())
+    enough = len(prices) >= 3
+    return (
+        {"notice": "FICTIONAL. Generated by evals/generate.py.", "name": market, "as_of": AS_OF.isoformat(),
+         "sources": [{"id": ids[old], **sources[old]} for old in order]},
+        {"id": case_id, "input": {"brief": f"Write a short memo on office sale prices in {market}."},
+         "expected": {"status": "waiting_for_approval" if enough else "insufficient_evidence",
+                      "source_ids": sorted(ids[i] for i in accepted),
+                      "average": round(sum(prices) / len(prices), 2)}},
+    )
+
+
+def main():
+    rng = random.Random(2026)
+    out = DATA / "golden" / "markets"
+    out.mkdir(parents=True, exist_ok=True)
+    cases = []
+    for (case_id, traps), market in zip(CASES, MARKETS, strict=True):
+        market_file, case = build_case(rng, case_id, traps, market)
+        (out / f"{market.lower().replace(' ', '_')}.json").write_text(json.dumps(market_file, indent=2))
+        cases.append(case)
+    cases.append({"id": "no-market", "input": {"brief": "Write a short memo on office sale prices."},
+                  "expected": {"status": "needs_clarification", "source_ids": [], "average": None}})
+    (DATA / "golden" / "cases.json").write_text(json.dumps(cases, indent=2))
+    print(f"{len(cases)} cases")
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,185 @@
+{
+  "version": "v2",
+  "model": "zai-org/GLM-5.4",
+  "at": "2026-12-24 22:40:45",
+  "passed": true,
+  "scores": {
+    "outcome": 1.0,
+    "deals": 1.0,
+    "average": 1.0,
+    "first_draft": 1.0
+  },
+  "cases": [
+    {
+      "case": "no-market",
+      "scores": {
+        "outcome": true
+      },
+      "status": "needs_clarification",
+      "first_draft_problems": []
+    },
+    {
+      "case": "too-few-deals",
+      "scores": {
+        "outcome": true,
+        "deals": true
+      },
+      "status": "insufficient_evidence",
+      "first_draft_problems": []
+    },
+    {
+      "case": "mixed",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "duplicate",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "retail",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "asking-2",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "asking-1",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "stale-2",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "stale-1",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "gbp-sqft",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "eur-sqm",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "aed-sqm-2",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "aed-sqm-1",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "clean-3",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "clean-2",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    },
+    {
+      "case": "clean-1",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": true
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": []
+    }
+  ]
+}

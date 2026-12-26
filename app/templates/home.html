@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block body %}
+{% if not ready %}<div class="card problem">No model yet. Set NEBIUS_API_KEY and MODEL in <code>.env</code>, then run <code>docker compose up -d</code>.</div>{% endif %}
+<div class="card">
+  <h1>New memo</h1>
+  <form method="post" action="/runs">
+    <p><textarea name="brief" aria-label="Request" required minlength="3">Prepare a short memo on office sale prices in Port Meridian. A client is thinking about buying there.</textarea></p>
+    <button>Write memo</button>
+    <span class="soft">Model: {{ model or "not set" }}. Writer prompt: {{ version }}.</span>
+  </form>
+</div>
+<div class="card">
+  <h2>Recent memos</h2>
+  {% if runs %}<div class="scroll"><table>
+  {% for r in runs %}<tr><td><a href="/runs/{{ r.id }}">{{ r.brief }}</a></td><td><span class="status {{ r.status }}">{{ r.status.replace("_", " ") }}</span></td><td class="soft">{{ r.created }}</td></tr>{% endfor %}
+  </table></div>{% else %}<p class="soft">Nothing here yet.</p>{% endif %}
+</div>
+{% endblock %}

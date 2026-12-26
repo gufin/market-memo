@@ -1,0 +1,1109 @@
+{
+  "version": "v3",
+  "model": "zai-org/GLM-5.4",
+  "at": "2026-12-24 18:50:22",
+  "passed": false,
+  "scores": {
+    "outcome": 0.1875,
+    "deals": 1.0,
+    "average": 1.0,
+    "first_draft": 0.0
+  },
+  "cases": [
+    {
+      "case": "no-market",
+      "scores": {
+        "outcome": true
+      },
+      "status": "needs_clarification",
+      "first_draft_problems": []
+    },
+    {
+      "case": "too-few-deals",
+      "scores": {
+        "outcome": true,
+        "deals": true
+      },
+      "status": "insufficient_evidence",
+      "first_draft_problems": []
+    },
+    {
+      "case": "mixed",
+      "scores": {
+        "outcome": false,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "blocked",
+      "first_draft_problems": [
+        {
+          "code": "no_source",
+          "where": "Office prices in Pelham Cross are holding steady at around 400 US dollars per square fo...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Across five deals in the twelve months to mid-December 2026, prices ranged from roughly...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Saffron Plaza sold at about 420 dollars per square foot in June 2026, the highest price...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Pewter Wharf, also beside the main station, fetched roughly 410 dollars per square foot...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Beacon Wharf sold at about 410 dollars per square foot in March 2026, with a large tena...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Nimbus Wharf changed hands at roughly 385 dollars per square foot in September 2026, de...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Larkin Tower sold at about 380 dollars per square foot in February 2026, the year's low...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Proximity to the main station is the clearest price driver, worth a premium of roughly ...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "With prices clustered tightly, sellers should expect negotiations close to 400 dollars ...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state number of comparable deals [CALC-COUNT]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state average price per sq ft [CALC-AVG]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state lowest price per sq ft [CALC-LOW]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state highest price per sq ft [CALC-HIGH]."
+        }
+      ]
+    },
+    {
+      "case": "duplicate",
+      "scores": {
+        "outcome": false,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "blocked",
+      "first_draft_problems": [
+        {
+          "code": "no_source",
+          "where": "Office prices in Zephyr Cove currently average about USD 370 per square foot, with a me...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Across four deals struck over the past twelve months, prices ranged from roughly USD 32...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Juniper Place sold for about USD 405 per square foot in April 2026 to a pension fund, t...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Larkin Works achieved roughly USD 370 per square foot in May 2026, following a refurbis...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Raven House traded near USD 320 per square foot in April 2026, the lowest of the set, d...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Maple Plaza fetched about USD 385 per square foot in March 2026, supported by a large t...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "The gap between the best and weakest deals is around USD 85 per square foot, so asset q...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "The data runs to mid-December 2026 and covers a twelve-month window, so these figures r...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state number of comparable deals [CALC-COUNT]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state average price per sq ft [CALC-AVG]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state lowest price per sq ft [CALC-LOW]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state highest price per sq ft [CALC-HIGH]."
+        }
+      ]
+    },
+    {
+      "case": "retail",
+      "scores": {
+        "outcome": false,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "blocked",
+      "first_draft_problems": [
+        {
+          "code": "no_source",
+          "where": "Across four sales over the past twelve months, the average price came in at roughly $49...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Most deals clustered between $450 and $470, while one standout sale reached about $575.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Cedar House sold in early April 2026 at about $575 per square foot, the top price of th...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Garnet Works sold in May 2026 at roughly $470 per square foot, also with one large tena...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Orchard Place sold in June 2026 at about $455 per square foot, the lowest price of the ...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Quarry Wharf sold in November 2026 at roughly $455 per square foot, following a refurbi...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Three of the four deals sit in a tight band around $455 to $470, which points to firm, ...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "The single high sale near $575 shows a premium is achievable, but it is the exception, ...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Data is current to mid-December 2026.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state number of comparable deals [CALC-COUNT]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state average price per sq ft [CALC-AVG]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state lowest price per sq ft [CALC-LOW]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state highest price per sq ft [CALC-HIGH]."
+        }
+      ]
+    },
+    {
+      "case": "asking-2",
+      "scores": {
+        "outcome": false,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "blocked",
+      "first_draft_problems": [
+        {
+          "code": "no_source",
+          "where": "Office space in Halcyon Reach is trading at roughly USD 320 per sq ft, based on four co...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Prices are tightly clustered, with deals landing between about USD 310 and USD 335 per ...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "The narrow spread of under 8 percent between the cheapest and priciest deal suggests bu...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Juniper Hall sold in July 2026 for about USD 320 per sq ft to a pension fund.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Thistle Hall sold in May 2026 for USD 310 per sq ft, the lowest price in the set; its t...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Raven Place sold in April 2026 for about USD 335 per sq ft, the top of the range, also ...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Quarry Works sold in September 2026 for USD 320 per sq ft to a pension fund.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state number of comparable deals [CALC-COUNT]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state average price per sq ft [CALC-AVG]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state lowest price per sq ft [CALC-LOW]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state highest price per sq ft [CALC-HIGH]."
+        }
+      ]
+    },
+    {
+      "case": "asking-1",
+      "scores": {
+        "outcome": true,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "waiting_for_approval",
+      "first_draft_problems": [
+        {
+          "code": "no_source",
+          "where": "Office prices in Lindmark are holding steady at around USD 400 per sq ft.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Across four comparable sales over the past twelve months, the average came in at roughl...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Prices ranged from about USD 385 to USD 415 per sq ft.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Indigo Court sold in March 2026 at about USD 415 per sq ft, the top of the range.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Raven Hall sold in May 2026 at roughly USD 385 per sq ft, the lowest in the period, des...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Orchard Tower sold in August 2026 at about USD 390 per sq ft to a pension fund buyer.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Ember Hall sold in October 2026 at roughly USD 400 per sq ft, also with a new lobby and...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "The spread between the highest and lowest sale is only about USD 30 per sq ft, which po...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Recent sales sit close to the average, so sellers can expect pricing near USD 400 per s...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Data is current as of mid-December 2026.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state number of comparable deals [CALC-COUNT]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state average price per sq ft [CALC-AVG]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state lowest price per sq ft [CALC-LOW]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state highest price per sq ft [CALC-HIGH]."
+        }
+      ]
+    },
+    {
+      "case": "stale-2",
+      "scores": {
+        "outcome": false,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "blocked",
+      "first_draft_problems": [
+        {
+          "code": "no_source",
+          "where": "Office prices in Sorrel Heights currently average about USD 310 per square foot, with a...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Across four deals struck in the twelve months to mid-December 2026, prices ranged from ...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "The market is firming: the two most recent deals, both in June 2026, cleared USD 330 an...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Beacon Plaza sold for about USD 350 per square foot in late June 2026, the top price of...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Fable Court fetched roughly USD 335 per square foot in early June 2026, also to a pensi...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Cedar Tower traded near USD 280 per square foot in May 2026; its spot beside the main s...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Thistle Court set the low at about USD 270 per square foot in January 2026, despite a r...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state number of comparable deals [CALC-COUNT]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state average price per sq ft [CALC-AVG]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state lowest price per sq ft [CALC-LOW]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state highest price per sq ft [CALC-HIGH]."
+        }
+      ]
+    },
+    {
+      "case": "stale-1",
+      "scores": {
+        "outcome": false,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "blocked",
+      "first_draft_problems": [
+        {
+          "code": "no_source",
+          "where": "Office space in Ellery Quay is trading at roughly USD 635 per sq ft, based on four sale...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Prices are tightly clustered: the median sits at about USD 637, and deals range from ju...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Saffron Hall sold in May 2026 at about USD 640 per sq ft, supported by a new lobby and ...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Pewter House sold in July 2026 at USD 635 per sq ft, with law firms making up most of t...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Larkin Place sold in July 2026 at about USD 660 per sq ft, the top of the range, to a p...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Ember Place sold in September 2026 at about USD 605 per sq ft, the lowest price of the ...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Buildings with institutional tenants and buyers continue to hold near USD 640 to 660.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Treat USD 635 per sq ft as a fair benchmark, with a premium for freshly refurbished spa...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state number of comparable deals [CALC-COUNT]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state average price per sq ft [CALC-AVG]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state lowest price per sq ft [CALC-LOW]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state highest price per sq ft [CALC-HIGH]."
+        }
+      ]
+    },
+    {
+      "case": "gbp-sqft",
+      "scores": {
+        "outcome": false,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "blocked",
+      "first_draft_problems": [
+        {
+          "code": "no_source",
+          "where": "Office Sales in Karrow: Prices Hold Near 480 per Square Foot",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Over the past twelve months, five office sales in Karrow set the market at roughly 520 ...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Prices ranged from about 470 to 600.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "The pattern is clear: standard buildings trade in a tight band around 470 to 480, while...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Quarry Hall sold in April 2026 at about 480 per square foot, with a new lobby and lifts.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Indigo Hall sold in September 2026 at about 480 per square foot to a pension fund.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Raven Place sold in February 2026 at about 600 per square foot after a refurbishment be...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Ember Tower sold in September 2026 at about 470 per square foot, with one large tenant ...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Fable Court sold in June 2026 at about 560 per square foot, featuring a new lobby and l...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Buyers can still secure sound buildings near 480.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Refurbishment is the clearest route to a premium of roughly 15 to 25 percent.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state number of comparable deals [CALC-COUNT]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state average price per sq ft [CALC-AVG]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state lowest price per sq ft [CALC-LOW]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state highest price per sq ft [CALC-HIGH]."
+        }
+      ]
+    },
+    {
+      "case": "eur-sqm",
+      "scores": {
+        "outcome": false,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "blocked",
+      "first_draft_problems": [
+        {
+          "code": "no_source",
+          "where": "Office space in Tamsin Point is currently trading at an average of about USD 590 per sq...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "The median sits at the same level, roughly USD 590, with deals ranging from about USD 5...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "The market looks steady rather than softening: recent sales in late 2026 landed at both...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Ember Court sold in October 2026 for about USD 650 per square foot, the top of the rang...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Nimbus Place sold in June 2026 for roughly USD 630 per square foot, also after refurbis...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Drayton Plaza sold in March 2026 for about USD 590 per square foot to a pension fund bu...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Quarry Plaza sold in October 2026 for roughly USD 540 per square foot, with one large t...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Indigo House sold in November 2026 for about USD 530 per square foot, the lowest in the...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Refurbished buildings are commanding prices near USD 650, well above the market average...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "The roughly USD 120 gap between the best and weakest deals shows pricing is asset-speci...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state number of comparable deals [CALC-COUNT]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state average price per sq ft [CALC-AVG]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state lowest price per sq ft [CALC-LOW]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state highest price per sq ft [CALC-HIGH]."
+        }
+      ]
+    },
+    {
+      "case": "aed-sqm-2",
+      "scores": {
+        "outcome": false,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "blocked",
+      "first_draft_problems": [
+        {
+          "code": "no_source",
+          "where": "Office Sales in Dunmere: Prices Holding Near USD 500",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Over the past twelve months, five office buildings changed hands in Dunmere at an avera...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Deals ranged from around USD 480 to USD 565 per sq ft.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "The tight clustering around the 500 mark points to a stable market where values are hol...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Raven Plaza sold in July 2026 for about USD 565 per sq ft, the top of the range, with l...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Amber Plaza sold in March 2026 for roughly USD 500 per sq ft to a pension fund.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Larkin Tower sold in October 2026 for about USD 500 per sq ft, also to a pension fund.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Indigo Hall sold in July 2026 for roughly USD 490 per sq ft, helped by a new lobby and ...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Nimbus Tower sold in August 2026 for about USD 480 per sq ft, the low end, with a large...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Most trades sit within a narrow band near USD 500, so that is the working benchmark for...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Data runs to mid-December 2026.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state number of comparable deals [CALC-COUNT]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state average price per sq ft [CALC-AVG]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state lowest price per sq ft [CALC-LOW]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state highest price per sq ft [CALC-HIGH]."
+        }
+      ]
+    },
+    {
+      "case": "aed-sqm-1",
+      "scores": {
+        "outcome": false,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "blocked",
+      "first_draft_problems": [
+        {
+          "code": "no_source",
+          "where": "Office Sales in Quillon: Prices Firming Toward 550",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Five office sales closed in Quillon over the twelve months to mid-December 2026, averag...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Prices ranged from 480 to 570.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Saffron Plaza sold in May 2026 at about 553 dollars per square foot; the building is la...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Hollis Tower set the year's high at roughly 572 dollars per square foot in November 202...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Maple Hall traded at 480 dollars per square foot in June 2026, the year's low, to a pen...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Juniper Plaza sold in April 2026 at about 506 dollars per square foot, with a large ten...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Cedar Tower fetched roughly 565 dollars per square foot in October 2026, supported by i...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Spring deals clustered between 480 and 553 dollars, while the autumn sales landed at 56...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "With only five deals in the window, a single transaction can move the average, so the m...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state number of comparable deals [CALC-COUNT]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state average price per sq ft [CALC-AVG]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state lowest price per sq ft [CALC-LOW]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state highest price per sq ft [CALC-HIGH]."
+        }
+      ]
+    },
+    {
+      "case": "clean-3",
+      "scores": {
+        "outcome": false,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "blocked",
+      "first_draft_problems": [
+        {
+          "code": "no_source",
+          "where": "Office prices in Vesper City are holding steady at around $600 per square foot.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Four deals closed over the past twelve months, averaging about $605 per square foot, wi...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Keystone Plaza sold in August 2026 at about $590 per square foot; the lobby and lifts a...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Raven Hall sold in October 2026 at roughly $630 per square foot after a refurbishment c...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Indigo Tower sold in October 2026 at about $610 per square foot, with a pension fund as...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Hollis Works sold in November 2026 at roughly $600 per square foot, tenanted mainly by ...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Refurbished buildings command a clear premium of roughly $40 per square foot over the l...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Figures are current to mid-December 2026 and cover a twelve-month window, so they refle...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state number of comparable deals [CALC-COUNT]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state average price per sq ft [CALC-AVG]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state lowest price per sq ft [CALC-LOW]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state highest price per sq ft [CALC-HIGH]."
+        }
+      ]
+    },
+    {
+      "case": "clean-2",
+      "scores": {
+        "outcome": false,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "blocked",
+      "first_draft_problems": [
+        {
+          "code": "no_source",
+          "where": "Norhaven Office Sales: Prices Steady Near USD 380",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Over the past twelve months, four office deals in Norhaven closed between USD 375 and U...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Orchard Plaza sold in February at roughly USD 375 per sq ft, with one large tenant plan...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Juniper Tower sold in May at about USD 380 per sq ft after a refurbishment.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Hollis Works, beside the main station, sold in June at around USD 375 per sq ft.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Thistle Works, also beside the main station, sold in September at roughly USD 395 per s...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "The narrow spread, under USD 20 per sq ft between the cheapest and dearest deal, points...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Overall, sellers can expect pricing near USD 380, with modest upside for standout assets.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Data is current to mid-December 2026.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state number of comparable deals [CALC-COUNT]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state average price per sq ft [CALC-AVG]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state lowest price per sq ft [CALC-LOW]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state highest price per sq ft [CALC-HIGH]."
+        }
+      ]
+    },
+    {
+      "case": "clean-1",
+      "scores": {
+        "outcome": false,
+        "deals": true,
+        "average": true,
+        "first_draft": false
+      },
+      "status": "blocked",
+      "first_draft_problems": [
+        {
+          "code": "no_source",
+          "where": "Office Sales in Calder Bay: Prices Settle Near USD 350",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Over the past twelve months, four office sales in Calder Bay averaged roughly USD 355 p...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Prices ranged from about USD 335 to USD 385 per sq ft.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "The market has eased from its winter peak and now appears to be holding steady around t...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Maple Works sold in February at about USD 385 per sq ft, the year's high, with law firm...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Saffron Place sold in May at roughly USD 335 per sq ft, the year's low, despite a newly...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Indigo House sold in June at about USD 355 per sq ft, also featuring a new lobby and li...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Garnet Works sold in October at roughly USD 350 per sq ft to a pension fund buyer.",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "no_source",
+          "where": "Freshly refurbished buildings are not commanding a clear premium right now, so pricing ...",
+          "reason": "This sentence has a figure or a date but no source ID in brackets."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state number of comparable deals [CALC-COUNT]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state average price per sq ft [CALC-AVG]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state lowest price per sq ft [CALC-LOW]."
+        },
+        {
+          "code": "missing_figure",
+          "where": "memo",
+          "reason": "The memo does not state highest price per sq ft [CALC-HIGH]."
+        }
+      ]
+    }
+  ]
+}

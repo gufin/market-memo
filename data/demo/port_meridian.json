@@ -1,0 +1,19 @@
+{
+  "notice": "FICTIONAL. The city, buildings, companies and prices are invented for this demo.",
+  "name": "Port Meridian",
+  "as_of": "2026-12-15",
+  "sources": [
+    {"id": "PM-01", "title": "Harbour Exchange: sale note", "publisher": "Meridian Deal Digest (fictional)",
+     "text": "Harbour Exchange, a grade A office tower on the waterfront, changed hands on 14 August 2026. The buyer paid USD 412 per sq ft. The building is let to a mix of shipping and insurance firms."},
+    {"id": "PM-02", "title": "Lantern Court: closing report", "publisher": "Quayline Research (fictional)",
+     "text": "The sale of Lantern Court closed on 3 June 2026 at USD 386 per sq ft. It is a refurbished office building in the old customs district. Some floors were empty at closing."},
+    {"id": "PM-03", "title": "Al Noor House: transaction summary", "publisher": "Gulfway Property Bulletin (fictional)",
+     "text": "Al Noor House, an office building in the financial district, was sold on 22 September 2026. The price was AED 17,150 per sq m. The tenant is a regional bank on a long lease."},
+    {"id": "PM-04", "title": "Signal Tower: sale note", "publisher": "Meridian Deal Digest (fictional)",
+     "text": "Signal Tower was sold on 9 March 2024 for USD 298 per sq ft. The office tower needed major repairs at the time."},
+    {"id": "PM-05", "title": "Cobalt Yard: closing report", "publisher": "Quayline Research (fictional)",
+     "text": "Cobalt Yard, a new office block next to the ferry terminal, was sold on 30 October 2026. The buyer paid USD 455 per sq ft. It was fully let at closing."},
+    {"id": "PM-06", "title": "Mercer Gate: sale note", "publisher": "Meridian Deal Digest (fictional)",
+     "text": "The office building Mercer Gate was sold on 17 April 2026 at USD 401 per sq ft. The seller was a family company that leaves the market."}
+  ]
+}

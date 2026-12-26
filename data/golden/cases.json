@@ -1,0 +1,256 @@
+[
+  {
+    "id": "clean-1",
+    "input": {
+      "brief": "Write a short memo on office sale prices in Calder Bay."
+    },
+    "expected": {
+      "status": "waiting_for_approval",
+      "source_ids": [
+        "CB-01",
+        "CB-02",
+        "CB-03",
+        "CB-04"
+      ],
+      "average": 355.75
+    }
+  },
+  {
+    "id": "clean-2",
+    "input": {
+      "brief": "Write a short memo on office sale prices in Norhaven."
+    },
+    "expected": {
+      "status": "waiting_for_approval",
+      "source_ids": [
+        "NO-01",
+        "NO-02",
+        "NO-03",
+        "NO-04"
+      ],
+      "average": 380.75
+    }
+  },
+  {
+    "id": "clean-3",
+    "input": {
+      "brief": "Write a short memo on office sale prices in Vesper City."
+    },
+    "expected": {
+      "status": "waiting_for_approval",
+      "source_ids": [
+        "VC-01",
+        "VC-02",
+        "VC-03",
+        "VC-04"
+      ],
+      "average": 606.5
+    }
+  },
+  {
+    "id": "aed-sqm-1",
+    "input": {
+      "brief": "Write a short memo on office sale prices in Quillon."
+    },
+    "expected": {
+      "status": "waiting_for_approval",
+      "source_ids": [
+        "QU-01",
+        "QU-02",
+        "QU-03",
+        "QU-04",
+        "QU-05"
+      ],
+      "average": 535.19
+    }
+  },
+  {
+    "id": "aed-sqm-2",
+    "input": {
+      "brief": "Write a short memo on office sale prices in Dunmere."
+    },
+    "expected": {
+      "status": "waiting_for_approval",
+      "source_ids": [
+        "DU-01",
+        "DU-02",
+        "DU-03",
+        "DU-04",
+        "DU-05"
+      ],
+      "average": 506.78
+    }
+  },
+  {
+    "id": "eur-sqm",
+    "input": {
+      "brief": "Write a short memo on office sale prices in Tamsin Point."
+    },
+    "expected": {
+      "status": "waiting_for_approval",
+      "source_ids": [
+        "TP-01",
+        "TP-02",
+        "TP-03",
+        "TP-04",
+        "TP-05"
+      ],
+      "average": 586.9
+    }
+  },
+  {
+    "id": "gbp-sqft",
+    "input": {
+      "brief": "Write a short memo on office sale prices in Karrow."
+    },
+    "expected": {
+      "status": "waiting_for_approval",
+      "source_ids": [
+        "KA-01",
+        "KA-02",
+        "KA-03",
+        "KA-04",
+        "KA-05"
+      ],
+      "average": 517.88
+    }
+  },
+  {
+    "id": "stale-1",
+    "input": {
+      "brief": "Write a short memo on office sale prices in Ellery Quay."
+    },
+    "expected": {
+      "status": "waiting_for_approval",
+      "source_ids": [
+        "EQ-02",
+        "EQ-03",
+        "EQ-04",
+        "EQ-05"
+      ],
+      "average": 634.5
+    }
+  },
+  {
+    "id": "stale-2",
+    "input": {
+      "brief": "Write a short memo on office sale prices in Sorrel Heights."
+    },
+    "expected": {
+      "status": "waiting_for_approval",
+      "source_ids": [
+        "SH-01",
+        "SH-03",
+        "SH-04",
+        "SH-05"
+      ],
+      "average": 307.5
+    }
+  },
+  {
+    "id": "asking-1",
+    "input": {
+      "brief": "Write a short memo on office sale prices in Lindmark."
+    },
+    "expected": {
+      "status": "waiting_for_approval",
+      "source_ids": [
+        "LI-01",
+        "LI-02",
+        "LI-03",
+        "LI-05"
+      ],
+      "average": 397.25
+    }
+  },
+  {
+    "id": "asking-2",
+    "input": {
+      "brief": "Write a short memo on office sale prices in Halcyon Reach."
+    },
+    "expected": {
+      "status": "waiting_for_approval",
+      "source_ids": [
+        "HR-01",
+        "HR-02",
+        "HR-03",
+        "HR-04"
+      ],
+      "average": 320.5
+    }
+  },
+  {
+    "id": "retail",
+    "input": {
+      "brief": "Write a short memo on office sale prices in Marrowgate."
+    },
+    "expected": {
+      "status": "waiting_for_approval",
+      "source_ids": [
+        "MA-01",
+        "MA-03",
+        "MA-04",
+        "MA-05"
+      ],
+      "average": 488.0
+    }
+  },
+  {
+    "id": "duplicate",
+    "input": {
+      "brief": "Write a short memo on office sale prices in Zephyr Cove."
+    },
+    "expected": {
+      "status": "waiting_for_approval",
+      "source_ids": [
+        "ZC-01",
+        "ZC-02",
+        "ZC-03",
+        "ZC-04"
+      ],
+      "average": 370.25
+    }
+  },
+  {
+    "id": "mixed",
+    "input": {
+      "brief": "Write a short memo on office sale prices in Pelham Cross."
+    },
+    "expected": {
+      "status": "waiting_for_approval",
+      "source_ids": [
+        "PC-01",
+        "PC-03",
+        "PC-05",
+        "PC-06",
+        "PC-07"
+      ],
+      "average": 400.82
+    }
+  },
+  {
+    "id": "too-few-deals",
+    "input": {
+      "brief": "Write a short memo on office sale prices in Aldenmoor."
+    },
+    "expected": {
+      "status": "insufficient_evidence",
+      "source_ids": [
+        "AL-01",
+        "AL-02"
+      ],
+      "average": 238.5
+    }
+  },
+  {
+    "id": "no-market",
+    "input": {
+      "brief": "Write a short memo on office sale prices."
+    },
+    "expected": {
+      "status": "needs_clarification",
+      "source_ids": [],
+      "average": null
+    }
+  }
+]
